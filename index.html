@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Modern ToDo App</title>
+    <title> ToDo App</title>
 
 <style>
 body{
@@ -102,17 +102,17 @@ button{
 
 <script>
 
-// Get from LocalStorage
+
 function getToDoItemsFromLS() {
     return JSON.parse(localStorage.getItem("TODO_ITEMS")) || [];
 }
 
-// Save to LocalStorage
+
 function setToDoItemsToLS(items) {
     localStorage.setItem("TODO_ITEMS", JSON.stringify(items));
 }
 
-// Load UI
+
 function loadToDoItems() {
     const container = document.getElementById("todo-container");
     const items = getToDoItemsFromLS();
@@ -129,7 +129,7 @@ function loadToDoItems() {
     });
 }
 
-// Add Task
+
 function addToDoItem() {
     const input = document.getElementById("new-todo-input");
 
@@ -144,7 +144,7 @@ function addToDoItem() {
     loadToDoItems();
 }
 
-// Delete Task
+
 function deleteToDoItem(index) {
     const items = getToDoItemsFromLS();
     items.splice(index, 1);
@@ -153,7 +153,7 @@ function deleteToDoItem(index) {
     loadToDoItems();
 }
 
-// Initial Load
+
 loadToDoItems();
 
 </script>
