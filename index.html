@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modern ToDo App</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    font-family: 'Poppins', sans-serif;
+}
+
+
+h1{
+    text-align:center;
+    color:white;
+    font-size:42px;
+    margin-top:20px;
+}
+
+
+#todo-container{
+    padding:20px;
+}
+
+
+.todo-item{
+    background-color:#ffffff;
+    margin:12px auto;
+    padding:15px 20px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:60%;
+    font-size:18px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    border-left:6px solid #ff6600;
+    transition:0.3s;
+}
+
+.todo-item:hover{
+    transform:scale(1.03);
+}
+
+
+.delete-button{
+    cursor:pointer;
+    font-size:20px;
+}
+
+
+.new-todo-form-container{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background-color:rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+#new-todo-input{
+    border:none;
+    border-radius:30px;
+    padding:12px 20px;
+    width:300px;
+    font-size:16px;
+    margin-right:15px;
+    outline:none;
+}
+
+
+button{
+    background: linear-gradient(to right, #ff6600, #ff8533);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>✨ My ToDo List</h1>
+
+<div id="todo-container"></div>
+
+<div class="new-todo-form-container">
+    <input type="text" id="new-todo-input" placeholder="Enter your task..."/>
+    <button onclick="addToDoItem()">Add</button>
+</div>
+
+<script>
+
+// Get from LocalStorage
+function getToDoItemsFromLS() {
+    return JSON.parse(localStorage.getItem("TODO_ITEMS")) || [];
+}
+
+// Save to LocalStorage
+function setToDoItemsToLS(items) {
+    localStorage.setItem("TODO_ITEMS", JSON.stringify(items));
+}
+
+// Load UI
+function loadToDoItems() {
+    const container = document.getElementById("todo-container");
+    const items = getToDoItemsFromLS();
+
+    container.innerHTML = "";
+
+    items.forEach((item, index) => {
+        container.innerHTML += `
+            <div class="todo-item">
+                ${item}
+                <span class="delete-button" onclick="deleteToDoItem(${index})">🗑</span>
+            </div>
+        `;
+    });
+}
+
+// Add Task
+function addToDoItem() {
+    const input = document.getElementById("new-todo-input");
+
+    if(input.value.trim() === "") return;
+
+    const items = getToDoItemsFromLS();
+    items.push(input.value);
+
+    setToDoItemsToLS(items);
+
+    input.value = "";
+    loadToDoItems();
+}
+
+// Delete Task
+function deleteToDoItem(index) {
+    const items = getToDoItemsFromLS();
+    items.splice(index, 1);
+
+    setToDoItemsToLS(items);
+    loadToDoItems();
+}
+
+// Initial Load
+loadToDoItems();
+
+</script>
+
+</body>
+</html>
